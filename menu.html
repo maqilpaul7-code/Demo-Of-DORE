@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu — Dough Re Mi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A84C; --gold-light: #E8C97A; --gold-pale: #F5E9C8;
+      --cream: #FAF6EE; --dark: #1A1208; --mocha: #3D2B1F;
+      --warm-mid: #7A5C3E; --blush: #F0E0D6; --text: #2C1A0E;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--text); font-family: 'Jost', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:20px 60px;
+      background:rgba(250,246,238,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .nav-logo { font-family:'Cinzel',serif; font-size:1.1rem; letter-spacing:0.15em; color:var(--mocha); text-decoration:none; }
+    .nav-logo span { color:var(--gold); }
+    .nav-links { display:flex; gap:34px; list-style:none; }
+    .nav-links a { font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--warm-mid); text-decoration:none; transition:color 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color:var(--gold); }
+    .nav-order-btn { background:var(--mocha); color:var(--gold-pale) !important; padding:10px 26px; }
+    .nav-order-btn:hover { background:var(--gold) !important; color:var(--dark) !important; }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 160px 60px 80px;
+      background: var(--mocha);
+      position: relative; overflow: hidden;
+      text-align: center;
+    }
+    .page-hero::before {
+      content:'';
+      position:absolute; inset:0;
+      background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    }
+    .page-hero-label { font-size:0.68rem; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); opacity:0.7; margin-bottom:12px; display:block; }
+    .page-hero-title { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,8vw,6rem); font-weight:300; color:var(--gold-pale); line-height:1; }
+    .page-hero-title em { font-style:italic; color:var(--gold); }
+    .page-hero-sub { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.1rem; color:rgba(245,233,200,0.5); margin-top:16px; }
+
+    /* FILTER TABS */
+    .menu-nav {
+      position: sticky; top: 61px; z-index: 50;
+      background: rgba(250,246,238,0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      padding: 0 60px;
+      display: flex; gap: 0; overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .menu-nav::-webkit-scrollbar { display:none; }
+    .menu-tab {
+      padding: 18px 28px;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s;
+      display: block;
+    }
+    .menu-tab:hover { color: var(--gold); }
+    .menu-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+    /* MENU SECTIONS */
+    .menu-section { padding: 80px 60px; }
+    .menu-section:nth-child(even) { background: var(--blush); }
+    .section-head {
+      display: flex; align-items: center; gap: 30px;
+      margin-bottom: 50px;
+    }
+    .section-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      font-weight: 300;
+      color: rgba(201,168,76,0.2);
+      line-height: 1;
+    }
+    .section-label { font-size:0.68rem; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); display:block; margin-bottom:6px; }
+    .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3rem); font-weight:300; color:var(--mocha); }
+    .section-title em { font-style:italic; color:var(--gold); }
+
+    /* ITEM TABLE STYLE */
+    .menu-table { width:100%; max-width:800px; }
+    .menu-row {
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+      transition: all 0.2s;
+    }
+    .menu-row:last-child { border-bottom: none; }
+    .menu-row:hover { padding-left: 10px; }
+    .menu-row:hover .item-name { color: var(--gold); }
+    .item-name {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      color: var(--mocha);
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .item-dots {
+      flex: 1; height: 1px;
+      background: repeating-linear-gradient(to right, rgba(201,168,76,0.2) 0, rgba(201,168,76,0.2) 3px, transparent 3px, transparent 8px);
+      margin: 0 16px;
+    }
+    .item-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    /* DUAL PRICE (1LB / 2LB) */
+    .dual-price { display:flex; gap:24px; align-items:center; }
+    .price-col { text-align:center; }
+    .price-col .val { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--gold); }
+
+    /* TABLE HEADER */
+    .menu-header-row {
+      display:flex; align-items:center; justify-content:space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(201,168,76,0.25);
+      margin-bottom: 4px;
+    }
+    .menu-header-row span {
+      font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--warm-mid);
+    }
+    .header-prices { display:flex; gap:24px; }
+    .header-prices span { font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); min-width:50px; text-align:center; }
+
+    .section-note {
+      font-size:0.8rem; color:var(--warm-mid);
+      font-style:italic;
+      margin-bottom:28px;
+      padding-left:2px;
+    }
+
+    footer {
+      background:var(--mocha);
+      padding:50px 60px 30px;
+      text-align:center;
+    }
+    .footer-brand-name { font-family:'Cinzel',serif; font-size:1.1rem; letter-spacing:0.15em; color:var(--gold-pale); margin-bottom:6px; }
+    .footer-tagline { font-family:'Cormorant Garamond',serif; font-style:italic; color:rgba(245,233,200,0.4); margin-bottom:30px; }
+    .footer-links { display:flex; justify-content:center; gap:40px; list-style:none; margin-bottom:30px; }
+    .footer-links a { font-size:0.78rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(245,233,200,0.45); text-decoration:none; }
+    .footer-links a:hover { color:var(--gold); }
+    .footer-copy { font-size:0.72rem; color:rgba(245,233,200,0.25); }
+
+    @media(max-width:900px) {
+      nav { padding:16px 24px; }
+      .nav-links { display:none; }
+      .page-hero { padding:130px 24px 60px; }
+      .menu-nav { padding:0 16px; }
+      .menu-section { padding:60px 24px; }
+      footer { padding:50px 24px 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">DOUGH <span>RE</span> MI</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html" class="active">Menu</a></li>
+    <li><a href="about.html">Our Story</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-order-btn">Order Now</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <span class="page-hero-label">Sweet Selections</span>
+  <h1 class="page-hero-title">Our <em>Menu</em></h1>
+  <p class="page-hero-sub">All prices in Indian Rupees (₹)</p>
+</div>
+
+<nav class="menu-nav" id="tab-nav-bar">
+  </nav>
+
+<div id="menu-sections-wrapper">
+  </div>
+
+<footer>
+  <div class="footer-brand-name">DOUGH RE MI</div>
+  <div class="footer-tagline">Baked With Love · Firdosabad, Kashmir</div>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Dough Re Mi. All rights reserved.</p>
+</footer>
+
+<script>
+  // Complete Original Database Blueprint mapping values exactly
+  const initialData = {
+    cakes: {
+      num: "01", name: "Signature Cakes", label: "Celebration & Custom", note: "", isDualPrice: true, priceLabels: ["1 LB", "2 LB"],
+      items: [
+        { name: "Vanilla (with Nuts)", price: "₹700", priceTwo: "₹1100" },
+        { name: "Vanilla", price: "₹650", priceTwo: "₹1050" },
+        { name: "Butterscotch", price: "₹670", priceTwo: "₹1100" },
+        { name: "Chocolate", price: "₹670", priceTwo: "₹1100" },
+        { name: "Mango", price: "₹670", priceTwo: "₹1150" },
+        { name: "Strawberry", price: "₹670", priceTwo: "₹1200" },
+        { name: "Blueberry", price: "₹670", priceTwo: "₹1200" },
+        { name: "Chocolate Mousse", price: "₹750", priceTwo: "₹1200" },
+        { name: "Chocolate Truffle", price: "₹750", priceTwo: "₹1250" },
+        { name: "Red Velvet", price: "₹750", priceTwo: "₹1300" },
+        { name: "Fruit Cake", price: "₹800", priceTwo: "₹1400" }
+      ]
+    },
+    bentos: {
+      num: "02", name: "Mini Bentos", label: "Petite & Precious", note: "", isDualPrice: false, priceLabels: [],
+      items: [
+        { name: "Vanilla", price: "₹350" }, { name: "Butterscotch", price: "₹400" }, { name: "Chocolate", price: "₹400" },
+        { name: "Mango", price: "₹400" }, { name: "Strawberry", price: "₹400" }, { name: "Blueberry", price: "₹400" },
+        { name: "Chocolate Mousse", price: "₹450" }, { name: "Chocolate Truffle", price: "₹450" }, { name: "Red Velvet", price: "₹450" }
+      ]
+    },
+    cupcakes: {
+      num: "03", name: "Premium Cupcakes", label: "Box of 6 Pieces", note: "Priced per box of 6 cupcakes", isDualPrice: false, priceLabels: [],
+      items: [
+        { name: "Vanilla", price: "₹400" }, { name: "Butterscotch", price: "₹450" }, { name: "Truffle", price: "₹500" },
+        { name: "Mousse", price: "₹450" }, { name: "Blueberry", price: "₹500" }
+      ]
+    },
+    cookies: {
+      num: "04", name: "Cookies & Biscuits", label: "Handcrafted Daily", note: "", isDualPrice: false, priceLabels: [],
+      items: [
+        { name: "Chocochip Walnut Cookies", price: "₹249" }, { name: "Double Chocochip Cookies", price: "₹249" },
+        { name: "Red Velvet Cookies", price: "₹249" }, { name: "Mini Cookies with Dip", price: "₹299" }, { name: "Naan Khatai", price: "₹199" }
+      ]
+    },
+    teacakes: {
+      num: "05", name: "Tea Cakes", label: "Perfect with Kahwa", note: "", isDualPrice: false, priceLabels: [],
+      items: [
+        { name: "Classic Vanilla", price: "₹90" }, { name: "Vanilla Dry Fruit", price: "₹110" }, { name: "Chocolate", price: "₹99" },
+        { name: "Coffee Walnut Cake", price: "₹120" }, { name: "Lemon Cake", price: "₹130" }
+      ]
+    },
+    kunafah: {
+      num: "06", name: "Kunafah", label: "Traditional Delight", note: "", isDualPrice: true, priceLabels: ["Small", "Large"],
+      items: [
+        { name: "Rabdi Kunafah", price: "₹450", priceTwo: "₹800" },
+        { name: "Nutella Kunafah", price: "₹499", priceTwo: "₹899" }
+      ]
+    }
+  };
+
+  function renderMenu() {
+    const database = JSON.parse(localStorage.getItem('bakery_menu_db'));
+    const workingData = database ? database : initialData;
+    
+    const tabNav = document.getElementById('tab-nav-bar');
+    const sectionsWrapper = document.getElementById('menu-sections-wrapper');
+    
+    tabNav.innerHTML = '';
+    sectionsWrapper.innerHTML = '';
+
+    Object.keys(workingData).forEach((key, index) => {
+      const category = workingData[key];
+      
+      // Build Sticky Tab Links
+      const tab = document.createElement('a');
+      tab.href = `#${key}`;
+      tab.className = `menu-tab ${index === 0 ? 'active' : ''}`;
+      tab.innerText = category.name.replace('Premium ', '').replace('Signature ', '');
+      tabNav.appendChild(tab);
+
+      // Build Menu Structural Sections
+      const section = document.createElement('section');
+      section.className = 'menu-section';
+      section.id = key;
+
+      let subHeaderMarkup = category.isDualPrice ? `
+        <div class="menu-header-row" style="max-width:800px;">
+          <span>Variety / Flavour</span>
+          <div class="header-prices">
+            <span>${category.priceLabels[0] || 'PRICE 1'}</span>
+            <span>${category.priceLabels[1] || 'PRICE 2'}</span>
+          </div>
+        </div>` : '';
+
+      let itemsMarkup = '';
+      category.items.forEach(item => {
+        if (category.isDualPrice) {
+          itemsMarkup += `
+            <div class="menu-row">
+              <span class="item-name">${item.name}</span>
+              <div class="item-dots"></div>
+              <div class="dual-price">
+                <div class="price-col"><span class="val">${item.price}</span></div>
+                <div class="price-col"><span class="val">${item.priceTwo || ''}</span></div>
+              </div>
+            </div>`;
+        } else {
+          itemsMarkup += `
+            <div class="menu-row">
+              <span class="item-name">${item.name}</span>
+              <div class="item-dots"></div>
+              <span class="item-price">${item.price}</span>
+            </div>`;
+        }
+      });
+
+      section.innerHTML = `
+        <div class="section-head">
+          <div class="section-num">${category.num}</div>
+          <div class="section-head-text">
+            <span class="section-label">${category.label}</span>
+            <h2 class="section-title">${category.name.split(' ')[0]} <em>${category.name.split(' ').slice(1).join(' ')}</em></h2>
+          </div>
+        </div>
+        ${category.note ? `<p class="section-note">${category.note}</p>` : ''}
+        ${subHeaderMarkup}
+        <div class="menu-table">${itemsMarkup}</div>
+      `;
+      sectionsWrapper.appendChild(section);
+    });
+    
+    bindScrollHighlighting();
+  }
+
+  function bindScrollHighlighting() {
+    const sections = document.querySelectorAll('.menu-section');
+    const tabs = document.querySelectorAll('.menu-tab');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 140) current = s.id;
+      });
+      tabs.forEach(t => {
+        t.classList.toggle('active', t.getAttribute('href') === '#' + current);
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', renderMenu);
+</script>
+</body>
+</html>
